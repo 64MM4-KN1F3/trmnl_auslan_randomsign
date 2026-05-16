@@ -1,0 +1,25 @@
+name: Push Auslan Sign to TRMNL
+
+on:
+  schedule:
+    # Every 6 hours — gives ~4 fresh signs per day
+    - cron: '17 */6 * * *'
+  workflow_dispatch: # Manual trigger from Actions tab
+
+jobs:
+  push-sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v4
+        with:
+          version: "latest"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Push random sign to TRMNL
+        run: uv run python main.py
+        env:
+          TRMNL_WEBHOOK_URL: ${{ secrets.TRMNL_WEBHOOK_URL }}

@@ -3,6 +3,11 @@
 NOTES.md
 .env
 .venv
+.uv_cache
+__pycache__
+*.pyc
+*.egg-info
+.pytest_cache
 
 # Compiled source #
 ###################
